@@ -1,228 +1,184 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
+@import "@fontsource-variable/sofia-sans";
+@import "@fontsource-variable/red-hat-mono";
 
-/**
- * TG-FileStreamBot — Custom Theme
- * Dark terminal aesthetic with #00FF85 green accent
- */
+/* The film brings the colour, everything else stays neutral */
+:root {
+  --fsb-tint: #f2f3f5;
+  --fsb-glass: rgb(255 255 255 / 0.55);
+  --fsb-edge: rgb(0 0 0 / 0.08);
+  --fsb-link: #0b62b8;
+  --fsb-tip: #e4f0fc;
+  --fsb-danger: #b3261e;
 
-/* ── Tailwind Theme Extension ── */
-@theme {
-  --color-fsb: #00ff85;
-  --color-fsb-dim: #00cc6a;
-  --color-fsb-dark: #00994f;
-  --color-cyan: #00b4d8;
-  --color-surface: #0a0d12;
-  --color-surface-raised: #111820;
-  --color-surface-overlay: #161d27;
-  --color-border-subtle: rgba(255, 255, 255, 0.06);
-  --color-border-medium: rgba(255, 255, 255, 0.1);
-  --color-text-primary: #e6edf3;
-  --color-text-secondary: rgba(230, 237, 243, 0.6);
-  --color-text-tertiary: rgba(230, 237, 243, 0.35);
-  --font-family-display: "Geist", system-ui, -apple-system, sans-serif;
-  --font-family-mono: "JetBrains Mono", "Fira Code", monospace;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: var(--fsb-tint);
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: var(--fsb-tint);
+  --vp-c-text-1: #17181b;
+  --vp-c-text-2: #50545b;
+  --vp-c-text-3: #676c74;
+  --vp-c-divider: #e1e3e7;
+  --vp-c-gutter: #e1e3e7;
+  --vp-c-border: #c4c8ce;
 
-  /* ── Custom Animations ── */
-  --animate-progress-fill: progress-fill 3s ease-out forwards;
-  --animate-fade-in-up: fade-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-fade-in: fade-in 0.5s ease-out both;
-
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-20px);
-    }
-  }
+  --vp-font-family-base: "Sofia Sans Variable", system-ui, sans-serif;
+  --vp-font-family-mono: "Red Hat Mono Variable", ui-monospace, monospace;
 }
 
-@keyframes progress-fill {
-  0% {
-    width: 0%;
-  }
+.dark {
+  --fsb-tint: #131316;
+  --fsb-glass: rgb(255 255 255 / 0.08);
+  --fsb-edge: rgb(255 255 255 / 0.14);
+  --fsb-link: #8bccff;
+  --fsb-tip: #0e2237;
+  --fsb-danger: #ffb4ab;
 
-  100% {
-    width: 100%;
-  }
+  --vp-c-bg: #000000;
+  --vp-c-bg-elv: #131316;
+  --vp-c-text-1: #f5f5f7;
+  --vp-c-text-2: #b6b6bf;
+  --vp-c-text-3: #8e8e98;
+  --vp-c-divider: #232328;
+  --vp-c-gutter: #232328;
+  --vp-c-border: #44444d;
 }
 
-/* ── Force dark mode body ── */
+:root,
+.dark {
+  --vp-c-brand-1: var(--vp-c-text-1);
+  --vp-c-brand-2: var(--vp-c-text-1);
+  --vp-c-brand-3: var(--vp-c-text-1);
+  --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-text-1) 14%, transparent);
+  --vp-c-tip-1: var(--vp-c-text-1);
+  --vp-c-tip-soft: var(--fsb-tip);
+  --vp-custom-block-tip-bg: var(--fsb-tip);
+  --vp-custom-block-info-bg: var(--fsb-tint);
+  --vp-code-color: var(--vp-c-text-1);
+  --vp-code-bg: var(--fsb-tint);
+  --vp-code-block-bg: var(--fsb-tint);
+  --vp-sidebar-bg-color: var(--vp-c-bg);
+  --vp-nav-bg-color: color-mix(in srgb, var(--vp-c-bg) 62%, transparent);
+}
+
 html {
-  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--color-surface) !important;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-/* ── VitePress variable overrides ── */
-:root {
-  --vp-c-bg: var(--color-surface);
-  --vp-c-bg-alt: var(--color-surface-raised);
-  --vp-c-bg-elv: var(--color-surface-overlay);
-  --vp-c-bg-soft: var(--color-surface-raised);
-  --vp-sidebar-bg-color: var(--color-surface);
-  --vp-c-text-1: var(--color-text-primary);
-  --vp-c-text-2: var(--color-text-secondary);
-  --vp-c-text-3: var(--color-text-tertiary);
-  --vp-c-divider: var(--color-border-subtle);
-  --vp-c-gutter: var(--color-surface);
-
-  --vp-c-brand-1: #00ff85;
-  --vp-c-brand-2: #00e077;
-  --vp-c-brand-3: #00cc6a;
-  --vp-c-brand-soft: rgba(0, 255, 133, 0.12);
-
-  --vp-c-tip-1: var(--vp-c-brand-1);
-  --vp-c-tip-2: var(--vp-c-brand-2);
-  --vp-c-tip-3: var(--vp-c-brand-3);
-  --vp-c-tip-soft: var(--vp-c-brand-soft);
-
-  --vp-font-family-base: "Geist", system-ui, -apple-system, sans-serif;
-  --vp-font-family-mono: "JetBrains Mono", "Fira Code", monospace;
-
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: #0a0a0a;
-  --vp-button-brand-bg: #00ff85;
-  --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: #0a0a0a;
-  --vp-button-brand-hover-bg: #00cc6a;
-  --vp-button-brand-active-border: transparent;
-  --vp-button-brand-active-text: #0a0a0a;
-  --vp-button-brand-active-bg: #00cc6a;
-
-  --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-tip-text: var(--vp-c-text-1);
-  --vp-custom-block-tip-bg: var(--vp-c-brand-soft);
-  --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
-
-  --vp-nav-bg-color: rgba(10, 13, 18, 0.8);
-  --vp-local-nav-bg-color: rgba(10, 13, 18, 0.8);
+::selection {
+  color: var(--vp-c-bg);
+  background: var(--vp-c-text-1);
 }
 
-/* ── Hide unused default components & elements ── */
+:focus-visible {
+  outline: 3px solid var(--fsb-link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Home ── */
 .VPHero,
-.VPFeatures,
-.VPNavBarAppearance,
-.VPSwitchAppearance {
+.VPFeatures {
   display: none !important;
 }
 
-/* ── Nav refinements ── */
-.VPNav {
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  border-bottom: 1px solid var(--color-border-subtle) !important;
+.VPContent.is-home .VPHome {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* ── Nav ── */
+.VPNavBar {
+  backdrop-filter: blur(20px) saturate(1.6);
 }
 
 .VPNavBarTitle .title {
-  font-weight: 700 !important;
-  letter-spacing: -0.01em;
+  font-weight: 800;
 }
 
-/* ── Sidebar ── */
-.VPSidebar {
-  background: var(--color-surface) !important;
-  border-right: 1px solid var(--color-border-subtle) !important;
+@media (max-width: 359px) {
+  .VPNavBarTitle .title {
+    font-size: 0.875rem;
+  }
 }
 
-.VPSidebarItem.is-active > .item .link > .text {
-  color: #00ff85 !important;
+/* ── Docs ── */
+.vp-doc :is(h1, h2, h3) {
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-/* ── Code blocks ── */
-.vp-doc div[class*="language-"] {
-  border-radius: 12px;
-  border: 1px solid var(--color-border-subtle);
-  background: var(--color-surface-raised) !important;
+.vp-doc h1 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  line-height: 1.05;
 }
 
-/* Preserve Shiki syntax highlighting from Tailwind resets */
-.vp-doc div[class*="language-"] code {
-  color: inherit;
+.vp-doc h2 {
+  font-size: 1.75rem;
 }
 
-.vp-doc div[class*="language-"] .line span {
-  color: var(--shiki-dark, inherit) !important;
+.vp-doc :is(p, li, td) {
+  font-size: 1.0625rem;
 }
 
-.vp-doc :not(pre) > code {
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 4px;
-  padding: 2px 6px;
-  font-size: 0.85em;
-  color: var(--vp-c-brand-1);
-}
-
-/* ── Links ── */
-.vp-doc a {
-  text-decoration-color: rgba(0, 255, 133, 0.3);
-  transition:
-    color 0.2s ease,
-    text-decoration-color 0.2s ease;
+.vp-doc a:not(.header-anchor) {
+  color: var(--fsb-link);
+  text-underline-offset: 0.25em;
 }
 
 .vp-doc a:hover {
-  color: #00ff85;
-  text-decoration-color: #00ff85;
+  text-decoration-thickness: 2px;
 }
 
-/* ── Selection ── */
-::selection {
-  background: rgba(0, 255, 133, 0.2);
-  color: inherit;
+.vp-doc div[class*="language-"] {
+  border-radius: 12px;
 }
 
-/* ── Scrollbar ── */
-::-webkit-scrollbar {
-  width: 6px;
+/* No sideways scrolling on phones: the explanation goes below the setting */
+@media (max-width: 639px) {
+  .vp-doc table:has(th:nth-child(3)) {
+    display: block;
+  }
+
+  .vp-doc table:has(th:nth-child(3)) :is(thead, tbody) {
+    display: block;
+  }
+
+  .vp-doc tr:has(> :nth-child(3)) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .vp-doc tr:has(> :nth-child(3)) > * {
+    padding: 0.125rem 0;
+    border: 0;
+    background: none;
+  }
+
+  .vp-doc tr:has(> :nth-child(3)) > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+/* Tips look like a received message */
+.custom-block {
+  border: 0 !important;
+  border-radius: 16px 16px 16px 4px !important;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
+.custom-block.tip :is(code, a) {
+  color: var(--vp-c-text-1) !important;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.VPContent.is-home .VPHome,
-.VPContent.is-home .VPHome > div,
-.VPContent.is-home .VPHomeContent {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
+.custom-block code {
+  background: color-mix(in srgb, var(--vp-c-text-1) 9%, transparent) !important;
 }
 
 /* ── Mobile Nav Fixes ── */
@@ -309,14 +265,6 @@ body {
   /* Ensure background is opaque */
   pointer-events: auto !important;
   z-index: 100 !important;
-  /* Ensure it's hidden when not active - relying on VitePress toggling display: none or similar on parent, 
-     but if it's just height 0, we need to be careful not to show it always. 
-     The debug said display: block even when closed? No, usually it's display: none. 
-     The debug said "navScreenVisible: false" initially. 
-     If it's always display: block but height 0, we can't force height to 100dvh unconditionally.
-     We should only apply this when the menu is OPEN. 
-     VitePress Default Theme adds class `open` to VPNavScreen when open.
-  */
 }
 
 .VPNavScreen.open {
@@ -324,20 +272,18 @@ body {
   height: calc(100dvh - var(--vp-nav-height)) !important;
 }
 
-/* If the class isn't 'open', check standard VitePress behavior. 
-   Standard uses .VPNavScreen.open { display: block } 
-   and .VPNavScreen { display: none }
-*/
+/* ── For screen readers and keyboards ── */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
-/* ── GitHub Snippet Code Blocks ── */
-.vp-code {
-  margin: 0;
-  padding: 1.25rem 1.5rem;
-  background-color: var(--vp-code-block-bg);
-  border-radius: 8px;
-  overflow-x: auto;
-  font-family: var(--vp-font-family-mono);
-  font-size: var(--vp-code-font-size);
-  line-height: var(--vp-code-line-height);
-  color: var(--vp-c-text-2);
+.vp-code-group input:focus-visible + label {
+  outline: 3px solid var(--fsb-link);
+  outline-offset: -6px;
+  border-radius: 10px;
 }

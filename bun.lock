@@ -8,9 +8,10 @@
         "lucide-vue-next": "^0.574.0",
       },
       "devDependencies": {
+        "@fontsource-variable/red-hat-mono": "^5.3.1",
+        "@fontsource-variable/sofia-sans": "^5.3.1",
         "@tailwindcss/vite": "^4.1.18",
         "@types/bun": "latest",
-        "markdown-it-mathjax3": "^4",
         "oxlint": "^1.49.0",
         "prettier": "^3.8.1",
         "tailwindcss": "^4.1.18",
@@ -88,6 +89,10 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.27.3", "", { "os": "win32", "cpu": "ia32" }, "sha512-QLKSFeXNS8+tHW7tZpMtjlNb7HKau0QDpwm49u0vUp9y1WOF+PEzkU84y9GqYaAVW8aH8f3GcBck26jh54cX4Q=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.27.3", "", { "os": "win32", "cpu": "x64" }, "sha512-4uJGhsxuptu3OcpVAzli+/gWusVGwZZHTlS63hh++ehExkVT8SgiEf7/uC/PclrPPkLhZqGgCTjd0VWLo6xMqA=="],
+
+    "@fontsource-variable/red-hat-mono": ["@fontsource-variable/red-hat-mono@5.3.1", "", {}, "sha512-4JAvC9VG4dMC7gF35KzG6KMNIcKCEPNnQp2eKYcH/j/sXcODB09nsgr1c01wqLUbL1Muz4hPSEmVskjLsS47KQ=="],
+
+    "@fontsource-variable/sofia-sans": ["@fontsource-variable/sofia-sans@5.3.1", "", {}, "sha512-qjgEQNQ1HWPF43WRbzQ76zElXdy1wOmQTOE/yVR1Ako+O+NFp0cVZcEW6yUqsrSkrmkYHgniJI/ijTKZw9uQsQ=="],
 
     "@iconify-json/simple-icons": ["@iconify-json/simple-icons@1.2.70", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-CYNRCgN6nBTjN4dNkrBCjHXNR2e4hQihdsZUs/afUNFOWLSYjfihca4EFN05rRvDk4Xoy2n8tym6IxBZmcn+Qg=="],
 

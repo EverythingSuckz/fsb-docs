@@ -5,7 +5,6 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   title: "Telegram File Stream Bot",
   description: "Generate direct streaming links for Telegram files",
-  appearance: false,
   vite: {
     plugins: [tailwindcss()],
   },
@@ -108,8 +107,6 @@ export default defineConfig({
       { name: "twitter:image", content: "https://filestream.bot/og.png" },
     ],
   ],
+  srcExclude: ["README.md"],
   cleanUrls: true,
-  markdown: {
-    math: true,
-  },
 });

@@ -11,6 +11,7 @@ export interface Contributor {
   login: string;
   avatar_url: string;
   html_url: string;
+  type: string;
 }
 
 const REPO = "EverythingSuckz/TG-FileStreamBot";
@@ -44,9 +45,7 @@ async function fetchRepoData() {
 
 interface UseGitHubRepoReturn {
   stars: Readonly<Ref<number | null>>;
-  contributors: Readonly<Ref<Contributor[]>>;
-  totalContributors: ComputedRef<number>;
-  displayedContributors: ComputedRef<Contributor[]>;
+  people: ComputedRef<Contributor[]>;
 }
 
 /**
@@ -58,8 +57,6 @@ export function useGitHubRepo(): UseGitHubRepoReturn {
 
   return {
     stars,
-    contributors,
-    totalContributors: computed(() => contributors.value.length),
-    displayedContributors: computed(() => contributors.value.slice(0, 5)),
+    people: computed(() => contributors.value.filter((c) => c.type === "User")),
   };
 }
