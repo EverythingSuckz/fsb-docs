@@ -12,10 +12,11 @@
     "prettier": "^3.8.1",
     "tailwindcss": "^4.1.18",
     "vitepress": "^2.0.0-alpha.16",
-    "vue": "^3.5.28"
+    "vue": "^3.5.28",
+    "vue-tsc": "^3"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": "~5.9.3"
   },
   "scripts": {
     "docs:dev": "vitepress dev",
