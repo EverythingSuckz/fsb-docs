@@ -36,7 +36,7 @@ const features: Feature[] = [
     icon: markRaw(Package),
     title: "One-Command Deploy",
     description:
-      "Docker, Koyeb, Heroku, or bare metal. Single binary, minimal config. Running in under a minute.",
+      "Docker, Koyeb, or bare metal. Single binary, minimal config. Running in under a minute.",
     tag: "Deploy",
   },
   {

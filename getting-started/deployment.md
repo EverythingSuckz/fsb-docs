@@ -23,16 +23,6 @@ If you prefer to set it up manually:
 5. Set the `HOST` variable to `https://{YOUR_APP_NAME}.koyeb.app`.
 6. Deploy your application.
 
-## Heroku
-
-If you prefer Heroku, we have you covered as well.
-
-### Quick Deploy Button
-
-Note that you must fork the main repository to deploy to Heroku first. Once you have done that, click the button below.
-
-[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/EverythingSuckz/TG-FileStreamBot)
-
 ## VPS or Dedicated Server
 
 Follow the same steps mentioned in the [Installation Guide](./installation.md#install-script).
@@ -72,7 +62,7 @@ sudo systemctl start fsb
 
 The default port is `8080`, but you can change this using the `PORT` environment variable. When deploying to cloud platforms, make sure you expose the correct port.
 
-Platforms like Koyeb and Heroku handle SSL automatically, so your stream links will use HTTPS. If you are self-hosting on a VPS, you will want to set up a reverse proxy like Nginx or Caddy with Let's Encrypt to handle HTTPS.
+Platforms like Koyeb handle SSL automatically, so your stream links will use HTTPS. If you are self-hosting on a VPS, you will want to set up a reverse proxy like Nginx or Caddy with Let's Encrypt to handle HTTPS.
 
 ::: tip  :green_circle: NOTE
 This section will be updated soon with more detailed guides. If you would like to contribute, please press the "Edit this page" button at the bottom of the page and submit a pull request with your improvements.
