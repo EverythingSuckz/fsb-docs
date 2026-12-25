@@ -1,73 +1,98 @@
-# Deployment Options
+# Deployment
 
-If you don't want to run TG-FileStreamBot on your own computer, you can easily host it on a cloud server. Here are the simplest ways to get your bot online 24/7.
+On a server, the bot stays online when your computer is off, and your links work everywhere.
 
-## Koyeb
+## On your own server
 
-Koyeb is a developer-friendly platform that makes deploying Docker containers incredibly simple.
+This works on Linux servers that use systemd, like Ubuntu and Debian.
 
-### Quick Deploy Button
+First follow [Installation](./installation.md#install-command) on the server, up to filling in `fsb.env`. Then make the bot start by itself:
 
-Click the button below to instantly deploy to Koyeb using our provided template. You will be prompted to enter your credentials along the way.
+1. Copy the bot to its own folder, with its own user. Run this where the `FSB` folder is:
+
+   ```bash
+   sudo useradd --system --user-group fsb
+   sudo mkdir -p /opt/fsb
+   sudo cp FSB/fsb FSB/fsb.env /opt/fsb/
+   sudo chown -R fsb:fsb /opt/fsb
+   sudo chmod 600 /opt/fsb/fsb.env
+   ```
+
+2. Save this as `/etc/systemd/system/fsb.service`:
+
+   ```ini
+   [Unit]
+   Description=Telegram File Stream Bot
+   Wants=network-online.target
+   After=network-online.target
+
+   [Service]
+   User=fsb
+   WorkingDirectory=/opt/fsb
+   ExecStart=/opt/fsb/fsb run
+   Restart=always
+   RestartSec=10
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. Start it, now and after every reboot:
+
+   ```bash
+   sudo systemctl enable --now fsb
+   ```
+
+| To | Run |
+|---|---|
+| See what it's doing | `journalctl -u fsb -f` |
+| Use changed settings | `sudo systemctl restart fsb` |
+| Upgrade | `sudo /opt/fsb/fsb upgrade`, then restart it |
+
+### Without a domain
+
+Set `HOST` in `/opt/fsb/fsb.env` to your server's IP address, like `http://203.0.113.5:8080`. Open port 8080 in your firewall, then restart the bot.
+
+### With a domain and HTTPS
+
+[Caddy](https://caddyserver.com/docs/install) gets a certificate for you and renews it.
+
+1. Point your domain to the server's IP address and open ports 80 and 443.
+2. Install Caddy and put this in `/etc/caddy/Caddyfile`:
+
+   ```txt
+   stream.example.com {
+       reverse_proxy localhost:8080
+   }
+   ```
+
+3. Set `HOST=https://stream.example.com` in `/opt/fsb/fsb.env`.
+4. Restart both:
+
+   ```bash
+   sudo systemctl restart caddy fsb
+   ```
+
+## On Koyeb
+
+Koyeb runs the bot for you, with HTTPS included.
+
+::: warning It asks for a credit card
+New accounts start on a paid plan and are charged for it. You can switch to the Starter plan, which has one free service. Check [their pricing page](https://www.koyeb.com/docs/faqs/pricing) first.
+:::
 
 [![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=docker&name=file-stream-bot&image=ghcr.io/everythingsuckz/fsb:latest&env%5BAPI_HASH%5D=&env%5BAPI_ID%5D=&env%5BBOT_TOKEN%5D=&env%5BHOST%5D=https%3A%2F%2F%7B%7B+KOYEB_PUBLIC_DOMAIN+%7D%7D&env%5BLOG_CHANNEL%5D=&env%5BPORT%5D=8038&ports=8038%3Bhttp%3B%2F&hc_protocol%5B8038%5D=tcp&hc_grace_period%5B8038%5D=5&hc_interval%5B8038%5D=30&hc_restart_limit%5B8038%5D=3&hc_timeout%5B8038%5D=5&hc_path%5B8038%5D=%2F&hc_method%5B8038%5D=get)
 
-### Manual Setup on Koyeb
+Click the button and fill in your four values. The rest is already set.
 
-If you prefer to set it up manually:
-
-1. Create a new app on Koyeb.
-2. Select Docker as the deployment type and use the image `ghcr.io/everythingsuckz/fsb:latest`.
-3. Add your required environment variables (`API_ID`, `API_HASH`, `BOT_TOKEN`, `LOG_CHANNEL`).
-4. Set the `PORT` variable to 8038.
-5. Set the `HOST` variable to `https://{YOUR_APP_NAME}.koyeb.app`.
-6. Deploy your application.
-
-## VPS or Dedicated Server
-
-Follow the same steps mentioned in the [Installation Guide](./installation.md#install-script).
-
-### Setting Up a Systemd Service
-
-To keep the bot running permanently in the background, we recommend creating a systemd service.
-
-1. Ensure the binary is accessible in your PATH. If you downloaded it manually, move it: `sudo cp fsb /usr/local/bin/fsb`.
-2. Create a new service file at `/etc/systemd/system/fsb.service`.
-
-```ini
-[Unit]
-Description=TG-FileStreamBot
-After=network.target
-
-[Service]
-Type=simple
-User=root
-WorkingDirectory=/opt/fsb
-ExecStart=/usr/local/bin/fsb run
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-```
-
-4. Enable and start the service:
-
-```bash
-sudo systemctl enable fsb
-sudo systemctl start fsb
-```
-
-## A Note on Ports and SSL
-
-The default port is `8080`, but you can change this using the `PORT` environment variable. When deploying to cloud platforms, make sure you expose the correct port.
-
-Platforms like Koyeb handle SSL automatically, so your stream links will use HTTPS. If you are self-hosting on a VPS, you will want to set up a reverse proxy like Nginx or Caddy with Let's Encrypt to handle HTTPS.
-
-::: tip  :green_circle: NOTE
-This section will be updated soon with more detailed guides. If you would like to contribute, please press the "Edit this page" button at the bottom of the page and submit a pull request with your improvements.
+::: details Set it up by hand
+1. Create an app from the Docker image `ghcr.io/everythingsuckz/fsb:latest`.
+2. Add `API_ID`, `API_HASH`, `BOT_TOKEN` and `LOG_CHANNEL`.
+3. Set `PORT` to `8038` and expose the same port.
+4. Set `HOST` to `https://` and the public domain Koyeb shows for your app.
 :::
 
-## Next Steps
+## Next steps
 
-Now that you are installed and deployed, let's explore all the ways you can tune the bot. Check out the [Configuration Guide](../configuration/index.md).
+- [Choose who can use the bot](../configuration/index.md#who-can-use-the-bot)
+- [Add more bots](../advanced/multi-bot.md) if many people use it

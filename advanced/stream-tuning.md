@@ -1,95 +1,43 @@
 # Stream Tuning
 
-Tune streaming performance to match your server capacity and network conditions.
+The defaults work well for most people. Change one setting at a time, and only if something is slow.
 
-## Variables
+FSB loads a file from Telegram in parts of up to 1 MB. These settings decide how.
 
-| Variable | Default | Description |
+| Setting | Default | When to raise it |
 |---|---|---|
-| `STREAM_CONCURRENCY` | `4` | Parallel block downloads per stream |
-| `STREAM_BUFFER_COUNT` | `8` | Blocks to prefetch ahead |
-| `STREAM_TIMEOUT_SEC` | `30` | Timeout (seconds) per block download |
-| `STREAM_MAX_RETRIES` | `3` | Retry attempts before failing a stream |
+| `STREAM_CONCURRENCY` | `4` | Downloads are slower than your connection. Too high, and Telegram asks your bot to wait |
+| `STREAM_BUFFER_COUNT` | `8` | Videos stutter. Each stream then needs more memory |
+| `STREAM_TIMEOUT_SEC` | `30` | Your server's connection is slow |
+| `STREAM_MAX_RETRIES` | `3` | Streams stop on a bad connection |
 
-## Understanding the Variables
+## Memory
 
-### STREAM_CONCURRENCY
+One stream needs up to about 1 MB for each part it loads at once or ahead. With the defaults that's about 12 MB, so 20 streams need about 240 MB.
 
-Controls how many Telegram file blocks are downloaded simultaneously for each stream request.
+## Telegram's limits
 
-- Higher values mean faster initial playback and higher throughput
-- Higher values also mean more Telegram API requests, increasing floodwait risk
-- Recommended range: 4-8
+Each bot sends about 10 requests per second at most, shared by all its streams. With parts of 1 MB that's about 10 MB per second.
 
-### STREAM_BUFFER_COUNT
+If you need more for many people at once, [add more bots](./multi-bot.md). That's safer than sending more requests with `RATE_LIMIT_INTERVAL_MS`.
 
-Controls how many downloaded blocks are kept ready in memory.
+If the logs show `FLOOD_WAIT`, lower `STREAM_CONCURRENCY` or add more bots.
 
-- Does not increase parallel download count
-- Bigger values mean smoother playback on unstable networks
-- Increases memory usage per stream
-- Formula: `memory ≈ STREAM_BUFFER_COUNT * blockSize`
-- Block size is dynamic: 64KB/256KB/512KB/1MB
+## Examples
 
-### STREAM_TIMEOUT_SEC
+Starting points, not measured limits:
 
-Maximum time to wait for a single block download from Telegram.
-
-- Increase for slow connections
-- Decrease to fail fast on problematic connections
-
-### STREAM_MAX_RETRIES
-
-Number of retry attempts for a failed block before failing the entire stream.
-
-## Presets
-
-### Small Server / Home Host
-
-```bash
+::: code-group
+```ini [Home or small server]
 STREAM_CONCURRENCY=4
 STREAM_BUFFER_COUNT=8
-STREAM_TIMEOUT_SEC=30
-STREAM_MAX_RETRIES=3
 ```
-
-### Medium VPS
-
-```bash
+```ini [Fast server]
 STREAM_CONCURRENCY=6
 STREAM_BUFFER_COUNT=12
-STREAM_TIMEOUT_SEC=45
-STREAM_MAX_RETRIES=3
 ```
-
-### High Bandwidth / Multiple Workers
-
-```bash
+```ini [Fast server with extra bots]
 STREAM_CONCURRENCY=8
 STREAM_BUFFER_COUNT=16
-STREAM_TIMEOUT_SEC=60
-STREAM_MAX_RETRIES=5
 ```
-
-## Telegram API Pressure
-
-The main factor affecting Telegram API pressure is `STREAM_CONCURRENCY`.
-
-Approximate Telegram API calls at peak: `active_streams × STREAM_CONCURRENCY`
-
-## Best Practices
-
-1. Start with defaults (`4` concurrency, `8` buffer) and monitor logs
-2. Watch for `FLOOD_WAIT` errors — reduce concurrency if they appear
-3. Scale up gradually; test each change under load before committing
-4. Use [Multi-Bot Setup](../advanced/multi-bot) to distribute API calls across tokens
-5. Balance throughput against Telegram rate limits
-
-::: info  :orange_circle: WARNING
-
-Higher STREAM_CONCURRENCY directly increases Telegram API pressure:
-
-$$
-	\text{peak API calls} = \text{active\_streams} \times \text{concurrency}
-$$
 :::

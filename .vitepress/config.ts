@@ -24,20 +24,15 @@ export default defineConfig({
         items: [
           { text: "Introduction", link: "/getting-started/" },
           { text: "Prerequisites", link: "/getting-started/prerequisites" },
+          { text: "Config Generator", link: "/configuration/generator" },
           { text: "Installation", link: "/getting-started/installation" },
           { text: "Deployment", link: "/getting-started/deployment" },
         ],
       },
       {
-        text: "Configuration",
+        text: "Settings and help",
         items: [
-          { text: "Environment Variables", link: "/configuration/" },
-          { text: "Config Generator", link: "/configuration/generator" },
-        ],
-      },
-      {
-        text: "Advanced",
-        items: [
+          { text: "Configuration", link: "/configuration/" },
           { text: "Multi-Bot Setup", link: "/advanced/multi-bot" },
           { text: "Stream Tuning", link: "/advanced/stream-tuning" },
           { text: "Troubleshooting", link: "/advanced/troubleshooting" },

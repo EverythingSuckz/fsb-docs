@@ -4,20 +4,12 @@ aside: false
 
 # Support
 
-Need help? Here's where to reach us.
+Check [Troubleshooting](../advanced/troubleshooting.md) first. It covers the most common problems.
 
-## Community
+- **Questions**: ask in the [Telegram group](https://t.me/AlteredVoid).
+- **Bugs and ideas**: [open an issue on GitHub](https://github.com/EverythingSuckz/TG-FileStreamBot/issues).
+- **Mistakes on this site**: use **Edit this page** at the bottom of the page.
 
-Join the Telegram group to ask questions, share feedback, and connect with other users:
-
-**[→ Telegram Support Group](https://t.me/AlteredVoid)**
-
-## Bug Reports & Feature Requests
-
-Found a bug or have an idea? Open an issue on GitHub:
-
-**[→ GitHub Issues](https://github.com/EverythingSuckz/TG-FileStreamBot/issues)**
-
-::: tip Before opening an issue
-Check the [Troubleshooting](/advanced/troubleshooting) page first — your problem may already have a known solution.
+::: warning Keep your secrets
+Remove your bot token, API hash and user session before you share logs or screenshots.
 :::

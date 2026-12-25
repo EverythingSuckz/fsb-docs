@@ -1,6 +1,6 @@
 # Config Generator
 
-Use the interactive builder below to create your configuration file. Once you are done, copy the exported output and save it as your `fsb.env`.
+Fill in this form to make your `fsb.env`, the file with the bot's settings. Only the first part is required. What you type stays in your browser.
 
 <script setup>
 import EnvBuilder from '../.vitepress/theme/components/EnvBuilder.vue'
@@ -8,13 +8,19 @@ import EnvBuilder from '../.vitepress/theme/components/EnvBuilder.vue'
 
 <EnvBuilder />
 
-## Example `fsb.env`
+## Write it yourself
 
-Here is here's how `fsb.env` file looks like:
+You can also make the file in any text editor:
 
-```bash
-API_ID=452525
-API_HASH=esx576f8738x883f3sfzx83
-BOT_TOKEN=55838383:yourbottokenhere
-LOG_CHANNEL=-10045145224562
+```ini
+API_ID=1234567
+API_HASH=0123456789abcdef0123456789abcdef
+BOT_TOKEN=123456789:ABCdefGHI
+LOG_CHANNEL=-1001234567890
 ```
+
+[Configuration](./index.md) explains every setting.
+
+## Next step
+
+[Install the bot](../getting-started/installation.md) and put `fsb.env` in the same folder.

@@ -1,67 +1,67 @@
 # Prerequisites
 
-Before you unleash `FSB` into the wild, you need to gather a few essential ingredients. You just have to goto a couple of websites and click around a bit and copy some values. Don't worry, it's not as scary as it sounds. 
+You need four values from Telegram. Keep them somewhere safe while you follow the steps:
 
-## 1. Telegram API Credentials
+| Value | What it is |
+|---|---|
+| `API_ID` and `API_HASH` | Let the bot connect to Telegram |
+| `BOT_TOKEN` | The password of your bot |
+| `LOG_CHANNEL` | The channel where the bot keeps your files |
 
-First, you need an API ID and an API Hash to communicate with Telegram's core servers. Complicated? Not at all. Just follow these steps:
-
-1. Go to [my.telegram.org](https://my.telegram.org) and log in with your phone number.
-<br>
-[![my telegram website](/screenshots/my_telegram.png)](https://my.telegram.org)
-2. Click **API development tools**.
-<br>
-[![api development tools button](/screenshots/api_dev_tools.png)](https://my.telegram.org/apps)
-3. Create a new application. The App title and Short name can be anything you like, and you can select "Other" for the Platform.
-<br>
-[![creating a new application on my telegram](/screenshots/create_app.png)](https://my.telegram.org/apps)
-4. Copy your `api_id` and `api_hash`. We'll need these later.
-<br>
-[![api id and hash example](/screenshots/api_id_hash.png)](https://my.telegram.org/apps)
-
-::: details Is it safe? Will it get my telegram account banned?
-Nope, these credentials are used to create a separate session for the bot and do not have access to your personal Telegram account. Just make sure to **keep them secret and don't share them with anyone**.
+::: warning Keep these secret
+Anyone with your bot token can control your bot. Don't post these values in chats, screenshots or GitHub issues.
 :::
 
-## 2. Bot Token
+## 1. API ID and API hash
 
-You need a dedicated Bot Token to run the system. You'll obtain this after creating your own bot on Telegram. Here's how:
+1. Go to [my.telegram.org](https://my.telegram.org) and log in with your phone number.
 
-1. Open [@BotFather](https://telegram.dog/BotFather) in Telegram.
-<br>
-[![banner of bot father on telegram](/screenshots/bot_father.png)](https://telegram.dog/BotFather)
-2. Send the `/newbot` command and follow the prompts to choose a name and username.
-<br>
-[![creating a new bot with bot father](/screenshots/new_bot.png)](https://telegram.dog/BotFather)
-3. BotFather will hand you a token (it looks something like `123456789:ABCdefGHI...`).
-<br>
-[![bot token example](/screenshots/bot_token.png)](https://telegram.dog/BotFather)
-4. Note it down. We'll need this later.
+   ![The login page of my.telegram.org, asking for a phone number](/screenshots/my_telegram.png)
 
-## 3. The Log Channel
+2. Click **API development tools**.
 
-The Log Channel is where the bot will store all the files you forward it. This is done to generate the streaming links. You can use an existing channel or create a new one specifically for this purpose.
+   ![The menu after logging in, with API development tools at the top](/screenshots/api_dev_tools.png)
 
-1. Create a new Telegram channel. We highly recommend making it **Private**.
-2. Go to the channel settings and add your newly created bot as an **Administrator**. It needs permission to post messages.
-3. Get the **Channel ID**. 
-   - A quick way to get this is to send a message in the channel, forward it to [@MissRose_bot](https://telegram.dog/MissRose_bot), and reply to the forwarded message with `/id`.
-   - The ID should be a negative number starting with `-100` (for example, `-100123456789`).
+3. Create an application. The title and short name can be anything. Choose **Other** as the platform.
 
-   [![getting channel id with missrose bot](/screenshots/rose_channel_id.png)](https://telegram.dog/MissRose_bot)
+   ![The form to create an application](/screenshots/create_app.png)
 
-If you are setting up [multiple worker bots](../advanced/multi-bot.md) later, you will need to add all of them to this channel as well.
+4. Copy your `api_id` and `api_hash`.
 
-## Bringing it all together
+   ![The page that shows the api_id and api_hash](/screenshots/api_id_hash.png)
 
-You should now have:
-- `API_ID`
-- `API_HASH`
-- `BOT_TOKEN`
-- `LOG_CHANNEL`
+::: details Can the bot use my own Telegram account?
+No. The API ID and hash only identify the app. The bot logs in with its own token.
+:::
 
-Keep these handy, you will need them in the next step when we install and configure the bot.
+## 2. Bot token
 
-## Next Steps
+1. Open [@BotFather](https://telegram.dog/BotFather) on Telegram.
 
-Now that you have your credentials, let's get the bot running. Head over to [Installation](./installation.md).
+   ![BotFather's profile on Telegram, with a blue check mark](/screenshots/bot_father.png)
+
+2. Send `/newbot`, then choose a name and a username.
+
+   ![Sending /newbot to BotFather](/screenshots/new_bot.png)
+
+3. Copy the token. It looks like `123456789:ABCdefGHI...`
+
+   ![BotFather's reply with the token](/screenshots/bot_token.png)
+
+## 3. Log channel
+
+The bot keeps a copy of every file in a channel. If you delete a file there, its link stops working.
+
+1. Create a new channel on Telegram and make it **private**.
+2. Add your bot as an **administrator** that can post messages.
+3. Get the channel ID. Post a message in the channel, forward it to [@MissRose_bot](https://telegram.dog/MissRose_bot), then reply to the forwarded message with `/id`. The ID starts with `-100`.
+
+   ![Rose's reply, with the channel ID marked in red](/screenshots/rose_channel_id.png)
+
+::: tip Your own user ID
+Rose's reply also shows your user ID. You need it if only you should be able to use the bot.
+:::
+
+## Next step
+
+Put your values into the [Config Generator](../configuration/generator.md).

@@ -27,5 +27,8 @@ jobs:
       - name: Run Linter (Oxlint)
         run: bunx oxlint@latest -D correctness -D suspicous .
 
+      - name: Run Tests
+        run: bun test ./.vitepress/theme/utils/envFile.test.ts
+
       - name: Type Check (Vue-TSC)
         run: bunx vue-tsc --noEmit

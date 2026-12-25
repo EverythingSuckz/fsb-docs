@@ -1,105 +1,43 @@
 # Troubleshooting
 
-Sometimes things go wrong. Here are some common problems and solutions.
+First look at the last lines the bot printed. They're also in `logs/app.log`. If you need more detail, set `DEV=true` and restart the bot.
 
-## Connection Issues
+## The bot doesn't start
 
-### Bot Not Starting
+**`ENV file not found`**: the bot looks for `fsb.env` in the folder you start it from. Go to that folder first, and check that the file isn't called `fsb.env.txt`. With Docker you can ignore this message.
 
-**The issue**: Your bot is failing to start and throws connection errors.
+**`Error while parsing env variables`**: a setting is missing or wrong. The message names it. In `ALLOWED_USERS`, don't put spaces after the commas.
 
-**How to fix it**:
-- Verify your `API_ID` and `API_HASH` are correct.
-- Ensure your bot token is actually valid.
-- Check network connectivity to the Telegram API.
+**`Failed to start main bot`**: check `API_ID`, `API_HASH` and `BOT_TOKEN`. If they're right, your network may block Telegram.
 
-### Cannot Connect to Telegram
+**`Server failed to start`**: another program probably uses the port. Choose another one with `PORT`.
 
-**The issue**: You are getting "Failed to connect" or timeout errors.
+## The bot doesn't reply with a link
 
-**How to fix it**:
-- Check your firewall settings. Telegram needs port 443 open.
-- Make sure your server can actually reach `api.telegram.org`.
-- Try enabling `USE_PUBLIC_IP` if you are behind a NAT.
+- Is the bot an administrator in your log channel, and can it post messages?
+- Does `LOG_CHANNEL` start with `-100`?
+- If it says you're not allowed to use it, add your user ID to `ALLOWED_USERS`.
 
-## Stream Issues
+## Links don't open
 
-### Slow Stream Start
+**They work at home, but not elsewhere**: set `HOST` to an address people can reach from outside, and open the port in your firewall or router. [Deployment](../getting-started/deployment.md) shows how.
 
-**The issue**: A video takes a very long time to start playing.
+**There are no buttons under the link**: `HOST` is a `localhost` address. Telegram doesn't allow those on buttons.
 
-**How to fix it**:
-- Increase `STREAM_CONCURRENCY` for a faster initial fetch.
-- Increase `STREAM_BUFFER_COUNT` to prefetch more data.
-- Check your network latency to Telegram's servers.
+**The page says `invalid hash`**: part of the link is missing. Copy it again. This also happens to old links after you change `HASH_LENGTH`.
 
-### Stream Fails Mid-Playback
+**An old link stopped working**: the file was deleted from your log channel. Send it to the bot again.
 
-**The issue**: The stream randomly stops or throws errors during playback.
+## Streams are slow or stop
 
-**How to fix it**:
-- Increase `STREAM_TIMEOUT_SEC` if you are dealing with slow connections.
-- Increase `STREAM_MAX_RETRIES` if the network is just unreliable.
-- Check server logs for any specific error messages.
-- Make sure your server has enough memory to support your buffer count.
+**The logs show `FLOOD_WAIT`**: Telegram asks your bot to slow down. It waits and tries again by itself. If it happens often, [add more bots](./multi-bot.md) or lower `STREAM_CONCURRENCY`.
 
-### Flood Wait Errors
+**A video takes long to start**: some videos keep their index at the end of the file, so the player has to load that first. A server closer to Telegram's also helps.
 
-**The issue**: You keep seeing "Flood wait" errors popping up in the logs.
+**A stream stops halfway**: raise `STREAM_TIMEOUT_SEC` and `STREAM_MAX_RETRIES`.
 
-**How to fix it**:
-- Lower your `STREAM_CONCURRENCY`.
-- Add more worker bots (check out the [Multi-Bot Setup](./multi-bot.md)).
-- Wait out the specified cooldown period.
+**The server runs out of memory**: lower `STREAM_BUFFER_COUNT`. [Stream Tuning](./stream-tuning.md#memory) shows how much memory a stream needs.
 
-## Configuration Issues
+## Still stuck?
 
-### Invalid Log Channel
-
-**The issue**: The bot cannot post to the log channel.
-
-**How to fix it**:
-- Make sure your bot is actually an admin in the channel.
-- Verify your `LOG_CHANNEL` ID is correct (it must be a negative number starting with `-100`).
-- Test it manually by sending a message through the bot's API.
-
-### Host URL Not Working
-
-**The issue**: The generated links simply do not work.
-
-**How to fix it**:
-- Set `HOST` explicitly to your domain or IP address in your `.env` file.
-- If you deployed to a cloud platform, make sure `HOST` matches your public app URL.
-- Make sure you exposed your port correctly.
-
-## High Memory Usage
-
-**The issue**: Your server is running completely out of memory.
-
-**How to fix it**:
-- Reduce your `STREAM_BUFFER_COUNT`.
-- Limit concurrent streams at your proxy or load balancer level.
-- Get a beefier server.
-
-## Exploring User Sessions
-
-If you need to automatically add bots to your log channel, you need a `USER_SESSION`. Run the following command:
-
-::: code-group
-```bash [Linux/macOS/Termux]
-./fsb session --api-id <your_api_id> --api-hash <your_api_hash>
-```
-```powershell [Windows]
-.\fsb session --api-id <your_api_id> --api-hash <your_api_hash>
-```
-:::
-
-::: info :orange_circle: WARNING
-Use this feature with caution. Newly created accounts might get banned by Telegram.
-:::
-
-Scan the generated QR code with your Telegram app. If the session is invalid or expired, just generate a new one.
-
-## Getting Help
-
-If none of this helped, you can always open a [GitHub Issue](https://github.com/EverythingSuckz/TG-FileStreamBot/issues) or join the [Telegram Support Group](https://t.me/AlteredVoid). We won't bite.. unless you don't follow the common internet etiquettes.
+Ask in the [Telegram group](https://t.me/AlteredVoid) or [open an issue](https://github.com/EverythingSuckz/TG-FileStreamBot/issues). Tell us what you did, your system, and the last lines of the log. Remove your tokens first.

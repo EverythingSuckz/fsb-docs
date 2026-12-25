@@ -1,122 +1,145 @@
 # Installation
 
-FSB is written in Go, which means it compiles down to a single binary. You can run it practically anywhere. Here is how to get it running on your machine.
+You need the four values from [Prerequisites](./prerequisites.md) first. Then pick one way:
 
-::: tip  :green_circle: NOTE
-This guide is for locally running the bot on your own computer. If you want to host it on a cloud server, check out the [Deployment Options](./deployment.md) guide.
+- **[Install command](#install-command)**: the easiest, for Windows, macOS and Linux
+- **[Docker](#docker)**: if you already use it
+- **[Manual download](#manual-download)**: if you'd rather not run a script
+- **[Build it yourself](#build-it-yourself)**: if you want to change the code
+
+## Install command
+
+1. Open a terminal (PowerShell on Windows) and run:
+
+   ::: code-group
+   ```bash [Linux/macOS/Termux]
+   curl -sL https://filestream.bot/install | bash
+   ```
+   ```powershell [Windows]
+   irm https://filestream.bot/install.ps1 | iex
+   ```
+   :::
+
+   On Linux and macOS it asks a few questions. Press Enter to keep the suggested answer.
+
+2. Open the new `FSB` folder and fill in `fsb.env`. Or make the file with the [Config Generator](../configuration/generator.md) and put it there.
+
+3. Start the bot:
+
+   ::: code-group
+   ```bash [Linux/macOS/Termux]
+   cd FSB
+   ./fsb run
+   ```
+   ```powershell [Windows]
+   cd FSB
+   .\fsb.exe run
+   ```
+   :::
+
+It's ready when you see `Server started`. Keep the window open, the bot stops when you close it.
+
+## Send your first file
+
+Open your bot on Telegram, send `/start`, then any file. It replies with a link:
+
+- **Download** saves the file.
+- **Stream** plays it in the browser. You get this button for videos, music and PDFs.
+
+::: tip The link doesn't open on another device?
+Without a `HOST` setting, links only work in your own network. [Deployment](./deployment.md) shows how to make them work everywhere.
 :::
-
-## Prerequisites
-
-Make sure you have completed the [Prerequisites](./prerequisites.md) guide. You should have your `API_ID`, `API_HASH`, `BOT_TOKEN`, and `LOG_CHANNEL` variables ready.
-
-## Install Script
-
-**Option 1 (Recommended)**: The easiest way to install FSB is via our installation script which automatically sets up the latest binary for your system:
-
-##### Run the installation script
-
-1. Run the following command in your terminal:
-::: code-group
-```bash [Linux/macOS/Termux]
-curl -sL https://filestream.bot/install | bash
-```
-```txt [Windows]
-Please download the binary manually from the releases page.
-```
-:::
-
-::: tip  :green_circle: NOTE
-When running the above command, it'll ask for some questions. If you don't understand any of them, just press Enter to select the default value.
-:::
-
-::: info :orange_circle: WARNING
-This script only works on Linux and macOS. You'll have to download the binary manually if you're on Windows from the [releases page](https://github.com/EverythingSuckz/TG-FileStreamBot/releases).
-:::
-
-##### Configure the env file
-
-2. After running the script, goto the `fsb.env` file that was created (if it was not created, [create it yourself](../configuration/generator.md#config-generator)) and fill in your credentials. 
-
-<!--@include: ../configuration/generator.md#example-fsb-env-->
-
-##### Run the bot
-
-3. Run the bot using the following command:
-
-::: code-group
-```bash [Linux/macOS/Termux]
-cd FSB/
-./fsb run
-```
-```ps1 [Windows]
-.\fsb.exe run
-```
-:::
-
-::: tip  :green_circle: NOTE
-This command can vary based on where you downloaded the binary and how you named it. Just make sure to navigate to the directory where the `fsb` binary is located and run it with the `run` argument.
-:::
-
-## Binary Releases
-
-**Option 2**: If you prefer to download it manually:
-
-1. Head over to the [releases page](https://github.com/EverythingSuckz/TG-FileStreamBot/releases) on GitHub.
-2. Download the appropriate binary for your system (Linux, macOS, or Windows).
-3. Extract the file.
-4. Rename `fsb.sample.env` to `fsb.env` and fill in your [credentials](../configuration/index.md).
-5. Run the bot using the following command:
-<!--@include: ./installation.md#run-the-bot{3,} -->
 
 ## Docker
 
-**Option 3**: Docker is also fully supported if you prefer containerized environments. First, save your configuration into a file named `fsb.env` (we will cover other settings in the [Configuration](../configuration/index.md) section):
+1. Make an `fsb.env` with the [Config Generator](../configuration/generator.md). Fill in **Address for your links**, like `http://192.168.1.5:8080`. Inside Docker the bot can't find your address by itself.
 
-<!--@include: ../configuration/generator.md#example-fsb-env-->
+2. In the same folder, start the bot:
 
-Then, run the container:
+   ```bash
+   docker run -d --name fsb --restart always --env-file fsb.env -p 8080:8080 ghcr.io/everythingsuckz/fsb:latest
+   ```
 
-```bash
-docker run --env-file fsb.env -p 8080:8080 ghcr.io/everythingsuckz/fsb:latest
-```
+See what it's doing with `docker logs -f fsb`.
 
 ### Docker Compose
 
-If you prefer `docker-compose.yaml`:
+Or save this as `docker-compose.yaml` next to `fsb.env`:
 
-<GitHubSnippet url="https://raw.githubusercontent.com/EverythingSuckz/TG-FileStreamBot/main/docker-compose.yaml" lang="yaml" />
-
-Bring it up with:
-
-```bash
-docker-compose up -d
+```yaml
+services:
+  fsb:
+    image: ghcr.io/everythingsuckz/fsb:latest
+    container_name: fsb
+    restart: always
+    env_file: fsb.env
+    ports:
+      - "8080:8080"
 ```
 
-::: tip  :green_circle: NOTE
-Run this command in the same directory where your `docker-compose.yaml` and `fsb.env` files are located.
-:::
+Then start it:
 
-## Building from Source
+```bash
+docker compose up -d
+```
 
-If you want to compile the bot yourself, you will need Go 1.25 or higher installed on your system.
+If you change `PORT` in `fsb.env`, change `8080` here too.
+
+## Manual download
+
+1. Download the file for your system from the [latest release](https://github.com/EverythingSuckz/TG-FileStreamBot/releases/latest) and extract it. Take `arm64` for ARM computers, like a Raspberry Pi or a Mac with an M chip, and `amd64` for others.
+2. Put your `fsb.env` in the same folder.
+3. Open a terminal in that folder and start the bot. If macOS blocks it, use the [install command](#install-command) instead.
+
+   ::: code-group
+   ```bash [Linux/macOS/Termux]
+   ./fsb run
+   ```
+   ```powershell [Windows]
+   .\fsb.exe run
+   ```
+   :::
+
+## Build it yourself
+
+You need Git and [Go](https://go.dev/dl/) 1.25 or newer.
 
 ```bash
 git clone https://github.com/EverythingSuckz/TG-FileStreamBot
 cd TG-FileStreamBot
-
-# Build the binary
-go build ./cmd/fsb/
-
-# Set up your environment file
-cp fsb.sample.env fsb.env
+go build ./cmd/fsb
 ```
 
-Fill in your credentials in `fsb.env`, see [Configuration](../configuration/index.md) for details on each variable.
+Put your `fsb.env` in this folder, then start the bot like after a [manual download](#manual-download).
 
-Then run the bot:
-<!--@include: ./installation.md#run-the-bot{3,} -->
+## Upgrading
 
-## Next Steps
+Run this in the bot's folder, then restart the bot. Your settings stay.
 
-If you want to host the bot on a cloud platform instead of your own machine, check out the [Deployment Options](./deployment.md). Otherwise, head over to the [Configuration](../configuration/index.md) section to learn how to properly configure your bot.
+::: code-group
+```bash [Linux/macOS/Termux]
+./fsb upgrade
+```
+```powershell [Windows]
+.\fsb.exe upgrade
+```
+:::
+
+With Docker, get the new image and start the bot again:
+
+::: code-group
+```bash [Docker Compose]
+docker compose pull
+docker compose up -d
+```
+```bash [Docker]
+docker pull ghcr.io/everythingsuckz/fsb:latest
+docker rm -f fsb
+docker run -d --name fsb --restart always --env-file fsb.env -p 8080:8080 ghcr.io/everythingsuckz/fsb:latest
+```
+:::
+
+## Next steps
+
+- [Put it on a server](./deployment.md) so it's always online.
+- [Choose who can use it](../configuration/index.md#who-can-use-the-bot). By default, everyone can.
